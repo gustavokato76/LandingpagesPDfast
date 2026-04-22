@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PDFast — Leitor de PDF Leve e Rápido</title>
+<meta name="description" content="PDFast é um leitor de PDF gratuito para Android. Leve, rápido e sem travamentos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #060e08;
+    --bg2: #0f2419;
+    --bg3: #1a3d26;
+    --green: #4ade80;
+    --green2: #22c55e;
+    --green3: #16a34a;
+    --text: #f0fdf4;
+    --muted: #86efac;
+    --dim: #4ade8066;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* Grid de fundo sutil */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--dim) 1px, transparent 1px),
+      linear-gradient(90deg, var(--dim) 1px, transparent 1px);
+    background-size: 48px 48px;
+    opacity: 0.08;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Brilho central */
+  body::after {
+    content: '';
+    position: fixed;
+    top: -20vh;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80vw;
+    height: 80vh;
+    background: radial-gradient(ellipse, #4ade8018 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrap { max-width: 900px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+
+  /* ── NAV ── */
+  nav {
+    padding: 24px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #4ade8018;
+  }
+
+  .nav-logo {
+    font-family: 'Space Mono', monospace;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--green);
+    letter-spacing: -1px;
+  }
+
+  .nav-logo span { color: var(--text); }
+
+  .nav-badge {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--green);
+    border: 1px solid var(--green3);
+    padding: 4px 10px;
+    border-radius: 20px;
+    background: #4ade800d;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 80px 0 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+  }
+
+  @media (max-width: 640px) {
+    .hero { grid-template-columns: 1fr; text-align: center; }
+    .hero-img { order: -1; display: flex; justify-content: center; }
+    .btns { justify-content: center; }
+  }
+
+  .hero-eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--green);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 24px;
+    height: 1px;
+    background: var(--green);
+  }
+
+  @media (max-width: 640px) {
+    .hero-eyebrow { justify-content: center; }
+  }
+
+  h1 {
+    font-size: clamp(42px, 6vw, 72px);
+    font-weight: 800;
+    line-height: 1.0;
+    letter-spacing: -2px;
+    margin-bottom: 24px;
+  }
+
+  h1 em {
+    font-style: normal;
+    color: var(--green);
+  }
+
+  .hero-desc {
+    font-size: 17px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 36px;
+    max-width: 400px;
+  }
+
+  @media (max-width: 640px) { .hero-desc { max-width: 100%; } }
+
+  .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--green);
+    color: #060e08;
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 14px 28px;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px #4ade8040;
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    color: var(--green);
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    padding: 14px 28px;
+    border-radius: 4px;
+    border: 1px solid var(--green3);
+    text-decoration: none;
+    transition: background 0.15s;
+  }
+
+  .btn-secondary:hover { background: #4ade800d; }
+
+  /* ── ÍCONE ── */
+  .icon-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    position: relative;
+  }
+
+  @media (max-width: 640px) { .icon-wrap { justify-content: center; } }
+
+  .icon-glow {
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    background: radial-gradient(ellipse, #4ade8030 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .app-icon {
+    width: 180px;
+    height: 180px;
+    border-radius: 40px;
+    background: #0F2419;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    box-shadow: 0 0 0 1px #4ade8022, 0 24px 48px #00000080;
+    animation: float 4s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .app-icon svg { width: 120px; height: 120px; }
+
+  /* ── STATS ── */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: #4ade8014;
+    border: 1px solid #4ade8014;
+    border-radius: 8px;
+    margin: 60px 0;
+    overflow: hidden;
+  }
+
+  @media (max-width: 480px) { .stats { grid-template-columns: 1fr; } }
+
+  .stat {
+    background: var(--bg);
+    padding: 28px 24px;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--green);
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .stat-label {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* ── FEATURES ── */
+  .section-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--green);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  h2 {
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 48px;
+    line-height: 1.1;
+  }
+
+  h2 em { font-style: normal; color: var(--green); }
+
+  .features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    margin-bottom: 80px;
+  }
+
+  .feature-card {
+    background: var(--bg2);
+    border: 1px solid #4ade8018;
+    border-radius: 8px;
+    padding: 28px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .feature-card:hover {
+    border-color: #4ade8044;
+    transform: translateY(-3px);
+  }
+
+  .feature-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--bg3);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+  }
+
+  .feature-icon svg { width: 20px; height: 20px; }
+
+  .feature-card h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .feature-card p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* ── CTA ── */
+  .cta-block {
+    background: var(--bg2);
+    border: 1px solid #4ade8022;
+    border-radius: 12px;
+    padding: 56px 40px;
+    text-align: center;
+    margin-bottom: 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-block::before {
+    content: 'PDFast';
+    position: absolute;
+    font-size: 180px;
+    font-weight: 800;
+    color: #4ade8006;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    pointer-events: none;
+    letter-spacing: -6px;
+  }
+
+  .cta-block h2 { margin-bottom: 16px; }
+
+  .cta-block p {
+    color: var(--muted);
+    margin-bottom: 32px;
+    font-size: 16px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid #4ade8014;
+    padding: 32px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  footer p {
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  footer a {
+    color: var(--green);
+    text-decoration: none;
+    font-size: 12px;
+    font-family: 'Space Mono', monospace;
+  }
+
+  /* ── ANIMAÇÕES DE ENTRADA ── */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(24px);
+    animation: fadeUp 0.6s ease forwards;
+  }
+
+  .fade-up:nth-child(1) { animation-delay: 0.1s; }
+  .fade-up:nth-child(2) { animation-delay: 0.2s; }
+  .fade-up:nth-child(3) { animation-delay: 0.3s; }
+  .fade-up:nth-child(4) { animation-delay: 0.4s; }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">PDF<span>ast</span></div>
+    <div class="nav-badge">GRATUITO · ANDROID</div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-text">
+      <div class="hero-eyebrow fade-up">Leitor de PDF para Android</div>
+      <h1 class="fade-up">Abra PDFs.<br><em>Sem travar.</em></h1>
+      <p class="hero-desc fade-up">PDFast é um leitor de PDF leve e direto ao ponto. Sem anúncios invasivos, sem lentidão. Só o documento, na hora.</p>
+      <div class="btns fade-up">
+        <a href="#" class="btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M3 18.5v-13A1.5 1.5 0 0 1 5.06 4.1l12.5 6.5a1.5 1.5 0 0 1 0 2.8l-12.5 6.5A1.5 1.5 0 0 1 3 18.5z"/></svg>
+          Google Play
+        </a>
+        <a href="#features" class="btn-secondary">Ver funcionalidades</a>
+      </div>
+    </div>
+    <div class="hero-img icon-wrap">
+      <div class="icon-glow"></div>
+      <div class="app-icon">
+        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <rect x="18" y="10" width="84" height="100" rx="10" fill="#1A3D26"/>
+          <text x="60" y="68" font-family="Arial Black, sans-serif" font-size="30" font-weight="900" fill="#4ADE80" text-anchor="middle">PDF</text>
+          <rect x="24" y="72" width="72" height="3" rx="1.5" fill="#4ADE80" opacity="0.4"/>
+          <polygon points="72,78 56,104 65,104 59,118 78,92 68,92" fill="#4ADE80"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat">
+      <span class="stat-num">~5MB</span>
+      <span class="stat-label">Tamanho do app</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">Free</span>
+      <span class="stat-label">Sem assinatura</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">100%</span>
+      <span class="stat-label">Gratuito</span>
+    </div>
+  </div>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <div class="section-tag">Funcionalidades</div>
+    <h2>Tudo que você precisa.<br><em>Nada que você não precisa.</em></h2>
+
+    <div class="features">
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2" stroke-linecap="round">
+            <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/>
+            <polyline points="13 2 13 9 20 9"/>
+          </svg>
+        </div>
+        <h3>Abertura rápida</h3>
+        <p>Carrega PDFs em segundos, mesmo arquivos grandes. Sem tela de carregamento interminável.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2" stroke-linecap="round">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+        </div>
+        <h3>Navegação fluida</h3>
+        <p>Scroll suave entre páginas, zoom preciso e orientação automática para leitura confortável.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2" stroke-linecap="round">
+            <rect x="2" y="3" width="20" height="14" rx="2"/>
+            <line x1="8" y1="21" x2="16" y2="21"/>
+            <line x1="12" y1="17" x2="12" y2="21"/>
+          </svg>
+        </div>
+        <h3>Interface limpa</h3>
+        <p>Sem menus excessivos nem pop-ups. Foco total no documento que você precisa ler.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2" stroke-linecap="round">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+          </svg>
+        </div>
+        <h3>Leve no sistema</h3>
+        <p>Pouco espaço ocupado, baixo uso de memória RAM. Roda bem até em celulares mais modestos.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2" stroke-linecap="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+        </div>
+        <h3>Sem rastreamento</h3>
+        <p>Nenhum dado coletado, nenhuma conta necessária. Seus documentos ficam só no seu dispositivo.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2" stroke-linecap="round">
+            <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
+            <line x1="12" y1="18" x2="12.01" y2="18"/>
+          </svg>
+        </div>
+        <h3>Mobile first</h3>
+        <p>Desenvolvido pensando em smartphones Android. Touch preciso, gestos naturais.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta-block">
+    <div class="section-tag" style="display:inline-block;margin-bottom:16px;">Disponível agora</div>
+    <h2>Pronto para ler<br><em>sem complicação?</em></h2>
+    <p>Baixe gratuitamente na Google Play Store.</p>
+    <a href="#" class="btn-primary" style="display:inline-flex;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M3 18.5v-13A1.5 1.5 0 0 1 5.06 4.1l12.5 6.5a1.5 1.5 0 0 1 0 2.8l-12.5 6.5A1.5 1.5 0 0 1 3 18.5z"/></svg>
+      Baixar no Google Play
+    </a>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 PDFast · Desenvolvido por Gustavo Kato · Brasília, Brasil</p>
+    <div style="display:flex;gap:20px;">
+      <a href="privacy_policy.html">Privacidade</a>
+      <a href="mailto:gustavokato@gmail.com">Contato</a>
+    </div>
+  </footer>
+</div>
+
+</body>
+</html>
