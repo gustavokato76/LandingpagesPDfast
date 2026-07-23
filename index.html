@@ -279,6 +279,16 @@
     .report-row-count { color: var(--text-3); font-size: 12px; }
     .report-mock-note { font-size: 11px; color: var(--text-3); margin-top: 18px; font-style: italic; }
 
+    .research-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1px; background: var(--border);
+      border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden;
+    }
+    .research-card { background: var(--surface); padding: 32px 28px; }
+    .research-value { font-family: var(--serif); font-weight: 700; font-size: 36px; color: var(--accent-b); display: block; margin-bottom: 10px; }
+    .research-desc { font-size: 13px; color: var(--text-1); font-weight: 300; line-height: 1.6; margin-bottom: 12px; }
+    .research-source { font-size: 11px; color: var(--text-3); font-style: italic; }
+
     @media (max-width: 720px) {
       h1 { font-size: clamp(38px, 9vw, 64px); }
       .hero { padding: 80px 0 60px; }
@@ -439,6 +449,54 @@
             </div>
             <p class="report-mock-note">Ilustração com dados fictícios — o app gera o relatório real a partir do seu documento.</p>
           </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="orn-rule">
+    <div class="orn-rule-center">
+      <div class="orn-dot"></div><div class="orn-diamond"></div><div class="orn-dot"></div>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Por que isso importa</span>
+        <h2>Não é<br/><em>paranoia.</em></h2>
+        <p class="section-desc">Instruções escondidas em documentos já afetam sistemas de IA em todo o mundo. Alguns números recentes:</p>
+      </div>
+      <div class="research-grid reveal">
+        <div class="research-card">
+          <span class="research-value">340%</span>
+          <p class="research-desc">de aumento em ataques de prompt injection registrado em 2026.</p>
+          <span class="research-source">Fonte: OWASP LLM Security Report, 2026</span>
+        </div>
+        <div class="research-card">
+          <span class="research-value">32%</span>
+          <p class="research-desc">de alta em tentativas de injeção indireta em grandes provedores de nuvem entre nov/2025 e fev/2026.</p>
+          <span class="research-source">Fonte: relatório de segurança de provedor de nuvem, 2026</span>
+        </div>
+        <div class="research-card">
+          <span class="research-value">38%</span>
+          <p class="research-desc">dos sistemas de IA testados vazaram instruções confidenciais por injeção indireta.</p>
+          <span class="research-source">Fonte: estudo de segurança em LLMs, 2025</span>
+        </div>
+        <div class="research-card">
+          <span class="research-value">18</span>
+          <p class="research-desc">manuscritos acadêmicos continham instruções ocultas para manipular revisores de IA, com até 100% de eficácia em testes.</p>
+          <span class="research-source">Fonte: arXiv, jul/2025</span>
+        </div>
+        <div class="research-card">
+          <span class="research-value">19%</span>
+          <p class="research-desc">dos pesquisadores já usaram um LLM em algum ponto da revisão de artigos científicos.</p>
+          <span class="research-source">Fonte: Nature, mar/2025</span>
+        </div>
+        <div class="research-card">
+          <span class="research-value">27%</span>
+          <p class="research-desc">dos trabalhos de uma turma continham texto de IA detectado via marca oculta em um PDF-armadilha.</p>
+          <span class="research-source">Fonte: relato de caso educacional, nov/2025</span>
         </div>
       </div>
     </div>
