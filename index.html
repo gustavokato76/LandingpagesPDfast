@@ -163,7 +163,7 @@
     .orn-diamond { width: 5px; height: 5px; background: var(--text-3); transform: rotate(45deg); opacity: 0.45; }
 
     .stats-bar {
-      display: grid; grid-template-columns: repeat(3, 1fr);
+      display: grid; grid-template-columns: repeat(4, 1fr);
       border: 1px solid var(--border); border-radius: var(--radius);
       overflow: hidden; margin: 64px 0;
       background: var(--surface); position: relative; z-index: 1;
@@ -243,6 +243,8 @@
       .nav-link { display: none; }
       .cta-bridge { padding: 48px 24px; }
       .features-grid { grid-template-columns: 1fr; }
+      .stats-bar { grid-template-columns: repeat(2, 1fr); }
+      .split-grid { grid-template-columns: 1fr; gap: 36px; }
     }
   </style>
 </head>
@@ -301,12 +303,16 @@
         <span class="stat-label">Tamanho do app</span>
       </div>
       <div class="stat-item">
-        <span class="stat-value">0</span>
-        <span class="stat-label">Anúncios invasivos</span>
+        <span class="stat-value">50+</span>
+        <span class="stat-label">Idiomas suportados</span>
       </div>
       <div class="stat-item">
         <span class="stat-value">100%</span>
         <span class="stat-label">Offline</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-value">0</span>
+        <span class="stat-label">Dados coletados</span>
       </div>
     </div>
   </div>
