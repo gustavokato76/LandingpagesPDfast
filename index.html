@@ -299,6 +299,10 @@
     .player-btn-play { width: 54px; height: 54px; background: var(--accent-b); color: #0C0906; border: none; }
     .player-shield { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-2); justify-content: center; }
 
+    .privacy-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+    .privacy-item { display: flex; align-items: flex-start; gap: 12px; font-size: 13px; color: var(--text-2); font-weight: 300; line-height: 1.6; }
+    .privacy-item-check { color: var(--accent); font-weight: 700; flex-shrink: 0; }
+
     @media (max-width: 720px) {
       h1 { font-size: clamp(38px, 9vw, 64px); }
       .hero { padding: 80px 0 60px; }
@@ -539,6 +543,30 @@
           </div>
           <div class="player-shield">🛡 Proteção na leitura ativada</div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="orn-rule">
+    <div class="orn-rule-center">
+      <div class="orn-dot"></div><div class="orn-diamond"></div><div class="orn-dot"></div>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Grátis & Privado</span>
+        <h2>Grátis de<br/><em>verdade.</em></h2>
+        <p class="section-desc">Sem assinatura, sem versão paga escondida atrás de um paywall. Só um banner discreto.</p>
+      </div>
+      <div class="privacy-grid reveal">
+        <div class="privacy-item"><span class="privacy-item-check">✓</span>Banner discreto só na tela inicial</div>
+        <div class="privacy-item"><span class="privacy-item-check">✓</span>Zero anúncio durante a leitura</div>
+        <div class="privacy-item"><span class="privacy-item-check">✓</span>Sem rastreamento ou telemetria</div>
+        <div class="privacy-item"><span class="privacy-item-check">✓</span>Sem permissões desnecessárias</div>
+        <div class="privacy-item"><span class="privacy-item-check">✓</span>Sem cadastro ou conta</div>
+        <div class="privacy-item"><span class="privacy-item-check">✓</span>100% offline, arquivos nunca saem do aparelho</div>
       </div>
     </div>
   </section>
