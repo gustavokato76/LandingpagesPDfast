@@ -237,6 +237,45 @@
     .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.7s ease, transform 0.7s ease; }
     .reveal.visible { opacity: 1; transform: translateY(0); }
 
+    .split-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+
+    .badge-exclusive {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--accent); border: 1px solid var(--accent); border-radius: 20px;
+      padding: 5px 14px; margin-bottom: 20px;
+    }
+
+    .detector-list { display: flex; flex-direction: column; gap: 18px; }
+    .detector-item { display: flex; gap: 14px; align-items: flex-start; }
+    .detector-item-icon {
+      width: 32px; height: 32px; flex-shrink: 0; border-radius: 7px;
+      background: var(--accent-dim); border: 1px solid var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--accent); font-size: 14px; font-family: var(--serif);
+    }
+    .detector-item-text strong { display: block; font-family: var(--serif); font-weight: 600; font-size: 15px; color: var(--text-1); margin-bottom: 4px; }
+    .detector-item-text span { font-size: 13px; color: var(--text-2); font-weight: 300; line-height: 1.6; }
+
+    .report-mock { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 28px; }
+    .report-mock-header { display: flex; gap: 18px; align-items: center; margin-bottom: 20px; }
+    .report-score {
+      width: 64px; height: 64px; border-radius: 8px; flex-shrink: 0;
+      background: #3a1414; border: 1px solid #6b2323;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--serif); font-weight: 700; font-size: 18px; color: #f87171;
+    }
+    .report-mock-title { font-family: var(--serif); font-weight: 600; font-size: 16px; color: var(--text-1); margin-bottom: 4px; }
+    .report-mock-sub { font-size: 12px; color: var(--text-2); }
+    .report-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }
+    .report-tag { font-size: 11px; font-weight: 500; padding: 5px 10px; border-radius: 5px; background: #3a1414; color: #f87171; border: 1px solid #6b2323; }
+    .report-rows { display: flex; flex-direction: column; gap: 12px; }
+    .report-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+    .report-row:last-child { border-bottom: none; }
+    .report-row-label { color: var(--text-1); font-weight: 400; }
+    .report-row-count { color: var(--text-3); font-size: 12px; }
+    .report-mock-note { font-size: 11px; color: var(--text-3); margin-top: 18px; font-style: italic; }
+
     @media (max-width: 720px) {
       h1 { font-size: clamp(38px, 9vw, 64px); }
       .hero { padding: 80px 0 60px; }
@@ -316,6 +355,91 @@
       </div>
     </div>
   </div>
+
+  <div class="orn-rule">
+    <div class="orn-rule-center">
+      <div class="orn-dot"></div><div class="orn-diamond"></div><div class="orn-dot"></div>
+    </div>
+  </div>
+
+  <section class="section" id="detector">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Detector de IA · Exclusivo</span>
+        <h2>O que a IA<br/><em>tentou esconder?</em></h2>
+        <p class="section-desc">PDFast analisa cada documento no próprio aparelho, sem internet, e revela o que não deveria estar lá.</p>
+      </div>
+      <div class="split-grid reveal">
+        <div class="detector-list">
+          <div class="detector-item">
+            <div class="detector-item-icon">"</div>
+            <div class="detector-item-text">
+              <strong>Aspas e pontuação</strong>
+              <span>Compara aspas retas e tipográficas para apontar padrões típicos de texto gerado por IA.</span>
+            </div>
+          </div>
+          <div class="detector-item">
+            <div class="detector-item-icon">◌</div>
+            <div class="detector-item-text">
+              <strong>Caracteres invisíveis</strong>
+              <span>Detecta espaços de largura zero, marcadores e outros caracteres Unicode escondidos no texto.</span>
+            </div>
+          </div>
+          <div class="detector-item">
+            <div class="detector-item-icon">◈</div>
+            <div class="detector-item-text">
+              <strong>Marcas d'água de IA</strong>
+              <span>Procura fingerprints e marcas d'água digitais deixadas por ferramentas de geração de conteúdo.</span>
+            </div>
+          </div>
+          <div class="detector-item">
+            <div class="detector-item-icon">Ѻ</div>
+            <div class="detector-item-text">
+              <strong>Homóglifos</strong>
+              <span>Identifica letras de outros alfabetos usadas para imitar caracteres latinos.</span>
+            </div>
+          </div>
+          <div class="detector-item">
+            <div class="detector-item-icon">⌁</div>
+            <div class="detector-item-text">
+              <strong>Injeção de prompt</strong>
+              <span>Encontra instruções escondidas no documento, escritas para manipular assistentes de IA.</span>
+            </div>
+          </div>
+          <div class="detector-item">
+            <div class="detector-item-icon">▤</div>
+            <div class="detector-item-text">
+              <strong>Texto camuflado</strong>
+              <span>Revela fontes microscópicas, opacidade zero e outras técnicas de esconder texto no PDF.</span>
+            </div>
+          </div>
+        </div>
+        <div>
+          <span class="badge-exclusive">Único no Android</span>
+          <div class="report-mock">
+            <div class="report-mock-header">
+              <div class="report-score">100%</div>
+              <div>
+                <div class="report-mock-title">Análise de Segurança</div>
+                <div class="report-mock-sub">1 prompt · 2 textos ocultos · 1 caractere suspeito</div>
+              </div>
+            </div>
+            <div class="report-tags">
+              <span class="report-tag">Prompt Injection</span>
+              <span class="report-tag">Texto Oculto</span>
+            </div>
+            <div class="report-rows">
+              <div class="report-row"><span class="report-row-label">Prompt Injection</span><span class="report-row-count">1</span></div>
+              <div class="report-row"><span class="report-row-label">Texto Oculto</span><span class="report-row-count">2</span></div>
+              <div class="report-row"><span class="report-row-label">Unicode Suspeito</span><span class="report-row-count">1</span></div>
+              <div class="report-row"><span class="report-row-label">Distribuição de Fontes</span><span class="report-row-count">1</span></div>
+            </div>
+            <p class="report-mock-note">Ilustração com dados fictícios — o app gera o relatório real a partir do seu documento.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <div class="orn-rule">
     <div class="orn-rule-center">
