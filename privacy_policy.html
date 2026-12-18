@@ -2,333 +2,99 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Política de Privacidade do PDFast, leitor de PDF para Android." />
-  <title>PDFast — Política de Privacidade</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
-
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --bg:           #0C0906;
-      --surface:      #161109;
-      --surface-2:    #1F180F;
-      --border:       #3A2C1E;
-      --border-light: #4E3D2A;
-      --accent:       #4ade80;
-      --accent-dim:   #4ade8015;
-      --text-1:       #EDE0C8;
-      --text-2:       #9E8060;
-      --text-3:       #5A4432;
-      --serif:        'Playfair Display', Georgia, serif;
-      --sans:         'Jost', system-ui, sans-serif;
-      --radius:       5px;
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      background: var(--bg);
-      color: var(--text-1);
-      font-family: var(--sans);
-      font-size: 15px;
-      line-height: 1.75;
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-
-    body::before {
-      content: '';
-      position: fixed; inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
-      opacity: 0.55; pointer-events: none; z-index: 0;
-    }
-
-    .container { max-width: 860px; margin: 0 auto; padding: 0 32px; position: relative; z-index: 1; }
-
-    nav {
-      position: sticky; top: 0;
-      background: rgba(12,9,6,0.92);
-      backdrop-filter: blur(24px);
-      border-bottom: 1px solid var(--border);
-      z-index: 100;
-    }
-
-    .nav-inner {
-      max-width: 1060px; margin: 0 auto;
-      padding: 0 32px; height: 64px;
-      display: flex; align-items: center; justify-content: space-between;
-    }
-
-    .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-
-    .nav-logo-icon {
-      width: 30px; height: 30px;
-      background: var(--accent-dim);
-      border: 1px solid var(--accent);
-      border-radius: 7px;
-      display: flex; align-items: center; justify-content: center;
-      font-family: var(--sans); font-weight: 700; font-size: 9px;
-      color: var(--accent); letter-spacing: 0.04em;
-    }
-
-    .nav-brand { font-family: var(--serif); font-style: italic; font-size: 20px; color: var(--accent); }
-
-    .nav-back {
-      color: var(--text-3); text-decoration: none;
-      font-size: 11px; font-weight: 500;
-      letter-spacing: 0.12em; text-transform: uppercase;
-      transition: color 0.2s;
-    }
-    .nav-back:hover { color: var(--text-2); }
-
-    .page-hero { padding: 80px 0 56px; position: relative; z-index: 1; }
-
-    .section-tag {
-      font-size: 11px; font-weight: 500; color: var(--accent);
-      letter-spacing: 0.2em; text-transform: uppercase;
-      display: flex; align-items: center; gap: 12px; margin-bottom: 20px;
-    }
-    .section-tag::before { content: ''; width: 18px; height: 1px; background: var(--accent); opacity: 0.7; }
-
-    h1 {
-      font-family: var(--serif); font-weight: 700;
-      font-size: clamp(32px, 5vw, 56px);
-      line-height: 1.08; letter-spacing: -0.015em; margin-bottom: 20px;
-    }
-    h1 em { font-style: italic; color: var(--accent); }
-
-    .hero-sub { font-size: 16px; font-weight: 300; color: var(--text-2); max-width: 560px; line-height: 1.85; margin-bottom: 14px; }
-    .hero-meta { font-size: 12px; color: var(--text-3); font-weight: 400; letter-spacing: 0.05em; }
-
-    .orn-rule { display: flex; align-items: center; padding: 4px 32px; position: relative; z-index: 1; }
-    .orn-rule::before, .orn-rule::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--border), transparent); }
-    .orn-rule-center { display: flex; align-items: center; gap: 7px; padding: 0 18px; }
-    .orn-dot { width: 3px; height: 3px; border-radius: 50%; background: var(--border-light); }
-    .orn-diamond { width: 5px; height: 5px; background: var(--text-3); transform: rotate(45deg); opacity: 0.45; }
-
-    .policy-section { padding: 56px 0 88px; position: relative; z-index: 1; }
-
-    .summary-card {
-      background: var(--accent-dim);
-      border: 1px solid var(--accent);
-      border-radius: var(--radius);
-      padding: 20px 28px;
-      margin-bottom: 2px;
-      font-size: 14px; font-weight: 400; color: var(--text-1);
-      line-height: 1.75;
-    }
-
-    .policy-grid {
-      display: flex; flex-direction: column;
-      border: 1px solid var(--border);
-      border-radius: var(--radius); overflow: hidden;
-      margin-top: 24px;
-    }
-
-    .policy-card {
-      background: var(--surface); padding: 28px 32px;
-      border-bottom: 1px solid var(--border);
-      display: flex; gap: 28px; align-items: flex-start;
-      transition: background 0.2s;
-    }
-    .policy-card:last-child { border-bottom: none; }
-    .policy-card:hover { background: var(--surface-2); }
-
-    .policy-card-number {
-      font-family: var(--serif); font-size: 13px; font-weight: 600;
-      color: var(--accent); opacity: 0.6;
-      flex-shrink: 0; width: 28px; margin-top: 3px;
-    }
-
-    .policy-card-content h2 {
-      font-family: var(--serif); font-weight: 600;
-      font-size: 18px; color: var(--text-1);
-      margin-bottom: 10px; letter-spacing: -0.01em;
-    }
-
-    .policy-card-content p,
-    .policy-card-content li {
-      font-size: 14px; font-weight: 300;
-      color: var(--text-2); line-height: 1.85; margin-bottom: 8px;
-    }
-
-    .policy-card-content ul { padding-left: 18px; }
-    .policy-card-content li::marker { color: var(--accent); }
-    .policy-card-content li { margin-bottom: 6px; }
-
-    .policy-card-content a { color: var(--accent); text-decoration: none; }
-    .policy-card-content a:hover { text-decoration: underline; }
-
-    .policy-card-content em { font-style: italic; color: var(--text-1); }
-
-    footer { border-top: 1px solid var(--border); padding: 48px 0; position: relative; z-index: 1; }
-    .footer-inner { max-width: 860px; margin: 0 auto; padding: 0 32px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
-    .footer-brand { font-family: var(--serif); font-style: italic; font-weight: 600; font-size: 18px; color: var(--accent); margin-bottom: 6px; }
-    .footer-copy { font-size: 13px; font-weight: 300; color: var(--text-3); }
-    .footer-links { display: flex; gap: 24px; }
-    .footer-links a { color: var(--text-3); text-decoration: none; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.2s; }
-    .footer-links a:hover { color: var(--accent); }
-
-    @media (max-width: 640px) {
-      .container { padding: 0 20px; }
-      .page-hero { padding: 56px 0 40px; }
-      .policy-card { flex-direction: column; gap: 12px; padding: 22px 20px; }
-    }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Política de privacidade — PDFast</title>
+  <meta name="description" content="Como o PDFast trata seus dados: seus PDFs ficam no aparelho; anúncios (Google AdMob) e compra do Premium (Google Play) coletam alguns dados." />
+  <link rel="stylesheet" href="site.css" />
 </head>
-
 <body>
 
-  <nav>
-    <div class="nav-inner">
-      <a href="index.html" class="nav-logo">
-        <div class="nav-logo-icon">PDF</div>
-        <span class="nav-brand">PDFast</span>
-      </a>
-      <a href="index.html" class="nav-back">← PDFast</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="./">PDFast</a>
+      <nav>
+        <a href="./">Início</a>
+        <a href="privacy_policy.html">Privacidade</a>
+      </nav>
     </div>
-  </nav>
+  </header>
 
-  <section class="page-hero">
-    <div class="container">
-      <span class="section-tag">PDFast</span>
-      <h1>Seus dados,<br/><em>no seu dispositivo.</em></h1>
-      <p class="hero-sub">Seus PDFs ficam no seu celular e nunca são enviados a servidores. A única coleta de dados vem dos anúncios do Google AdMob.</p>
-      <div class="hero-meta">Última atualização: dezembro de 2026</div>
-    </div>
-  </section>
+  <main class="wrap">
 
-  <div class="orn-rule">
-    <div class="orn-rule-center">
-      <div class="orn-dot"></div><div class="orn-diamond"></div><div class="orn-dot"></div>
-    </div>
-  </div>
+    <h1>Política de privacidade</h1>
+    <p class="small">Última atualização: 18 de dezembro de 2026</p>
 
-  <section class="policy-section">
-    <div class="container">
+    <p class="lead">Resumo: o PDFast não pede conta e não envia seus PDFs, nem o conteúdo deles, para nenhum servidor. Os anúncios, exibidos pelo Google AdMob, coletam dados do seu aparelho, como o ID de publicidade. A compra do Premium é feita pelo Google Play. O resto abaixo explica isso com detalhes.</p>
 
-      <div class="summary-card">
-        Resumo direto: o PDFast não exige conta e não envia seus PDFs nem o conteúdo deles a servidores. Os anúncios são exibidos pelo Google AdMob, que coleta dados do dispositivo, como o ID de publicidade (seção 04). A compra do Premium é processada pelo Google Play.
-      </div>
+    <h2>Quem eu sou</h2>
+    <p>O PDFast é desenvolvido por Gustavo Kato (KatoStudio), de forma independente. Dúvidas sobre esta política: <a href="mailto:appskato@gmail.com">appskato@gmail.com</a>.</p>
 
-      <div class="policy-grid">
+    <h2>O que fica só no seu aparelho</h2>
+    <p>Estas informações são guardadas no seu celular e não são enviadas a ninguém:</p>
+    <ul>
+      <li>a lista de arquivos abertos recentemente e a última página lida de cada um;</li>
+      <li>suas preferências (tema escuro, manter a tela ligada, voz, velocidade etc.);</li>
+      <li>suas anotações, grifos e marcadores.</li>
+    </ul>
+    <p>A análise de conteúdo escondido e o reconhecimento de texto (OCR) acontecem no aparelho. Para apagar tudo: Configurações do Android → Apps → PDFast → Armazenamento → Limpar dados.</p>
+    <p>O bloqueio do app, se você ativar, usa a digital, o rosto ou o bloqueio de tela do próprio Android. O PDFast não recebe nem guarda dados biométricos.</p>
+    <p>A leitura em voz alta usa o mecanismo de voz instalado no seu Android. O PDFast não envia o texto para servidores próprios. Se o mecanismo de voz que você escolheu processar a fala online, isso segue a política do fornecedor dele.</p>
 
-        <div class="policy-card">
-          <div class="policy-card-number">01</div>
-          <div class="policy-card-content">
-            <h2>Introdução</h2>
-            <p>O PDFast é um leitor de arquivos PDF para Android, desenvolvido por Gustavo Kato. Esta política descreve como o aplicativo trata as informações do usuário.</p>
-            <p>O app foi feito com privacidade em primeiro lugar: o PDFast não tem cadastro, não possui ferramentas próprias de análise de uso e processa seus documentos apenas no dispositivo. Os únicos dados que saem do aparelho são os dos anúncios (Google AdMob) e os da compra do Premium (Google Play), descritos na seção 04.</p>
-          </div>
-        </div>
+    <h2>O que não faço</h2>
+    <ul>
+      <li>Não peço cadastro, login, nome, e-mail ou telefone.</li>
+      <li>Não envio seus PDFs nem o texto deles para servidores.</li>
+      <li>Não uso ferramentas próprias de análise de uso nem rastreamento de comportamento.</li>
+      <li>Não acesso sua localização, microfone, câmera ou contatos.</li>
+    </ul>
 
-        <div class="policy-card">
-          <div class="policy-card-number">02</div>
-          <div class="policy-card-content">
-            <h2>O que o PDFast não faz</h2>
-            <ul>
-              <li>Não exige cadastro, login ou conta de usuário</li>
-              <li>Não pede nem armazena seu nome, e-mail ou telefone</li>
-              <li>Não envia arquivos PDF ou seu conteúdo para servidores externos</li>
-              <li>Não possui análise de uso própria nem rastreia seu comportamento; a coleta feita pelos anúncios está descrita na seção 04</li>
-              <li>Não acessa sua localização, microfone, câmera ou contatos</li>
-            </ul>
-          </div>
-        </div>
+    <h2>Anúncios (Google AdMob)</h2>
+    <p>A versão gratuita mostra anúncios do Google AdMob. Para exibi-los, o SDK do Google coleta e usa dados do seu aparelho. Esses dados vão para o Google, não para mim.</p>
+    <table>
+      <thead><tr><th>Dado</th><th>Para quê</th></tr></thead>
+      <tbody>
+        <tr><td>ID de publicidade do Android</td><td>exibir anúncios e medir seu desempenho</td></tr>
+        <tr><td>Endereço IP (permite saber a região aproximada)</td><td>exibir anúncios, segurança e prevenção de fraude</td></tr>
+        <tr><td>Modelo do aparelho, versão do Android, idioma</td><td>entregar anúncios compatíveis com o seu aparelho</td></tr>
+        <tr><td>Interações com os anúncios (toques, visualizações)</td><td>medir e melhorar os anúncios</td></tr>
+        <tr><td>Dados de diagnóstico e desempenho do SDK</td><td>manter o SDK de anúncios funcionando</td></tr>
+      </tbody>
+    </table>
+    <p>O Google trata esses dados conforme a <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Política de Privacidade do Google</a>.</p>
+    <h3>Seu consentimento</h3>
+    <p>Onde a lei exige, como no Espaço Econômico Europeu e no Reino Unido, o app pede seu consentimento antes de exibir anúncios, usando a Plataforma de Mensagens de Usuário do Google. Você pode rever a escolha depois, em Configurações dentro do app.</p>
+    <h3>Outras escolhas no Android</h3>
+    <p>Você pode limitar a personalização ou redefinir o ID de publicidade em Configurações do Android → Google → Anúncios.</p>
 
-        <div class="policy-card">
-          <div class="policy-card-number">03</div>
-          <div class="policy-card-content">
-            <h2>Dados armazenados localmente</h2>
-            <p>O PDFast guarda as seguintes informações exclusivamente no seu dispositivo, sem transmissão para servidores:</p>
-            <ul>
-              <li><strong>Histórico de arquivos recentes</strong> — URIs dos PDFs abertos recentemente, para facilitar o re-acesso</li>
-              <li><strong>Preferências do app</strong> — configurações como modo escuro, manter tela ligada e orientação de leitura</li>
-              <li><strong>Página de leitura</strong> — a última página lida de cada documento, para retomar de onde parou</li>
-              <li><strong>Anotações</strong> — grifos, notas e marcadores que você cria nos documentos</li>
-              <li><strong>Bloqueio do app</strong> — se você ativar, a verificação usa a digital, o rosto ou o bloqueio de tela do próprio Android; o PDFast não recebe nem guarda dados biométricos</li>
-            </ul>
-            <p>Para apagar esses dados: <em>Configurações → Aplicativos → PDFast → Armazenamento → Limpar dados</em>.</p>
-          </div>
-        </div>
+    <h2>Compra do Premium (Google Play)</h2>
+    <p>O Premium é uma compra única feita e cobrada pelo Google Play. O PDFast não recebe dados do seu cartão ou do seu pagamento. Ele só consulta o Google Play para saber se a compra existe e, assim, liberar os recursos e retirar os anúncios.</p>
 
-        <div class="policy-card">
-          <div class="policy-card-number">04</div>
-          <div class="policy-card-content">
-            <h2>Anúncios e compras — Google AdMob e Google Play</h2>
-            <p><strong>Anúncios.</strong> A versão gratuita do PDFast exibe anúncios por meio do Google AdMob. Ao carregar e exibir anúncios, o SDK do Google coleta e usa dados do dispositivo, como o <strong>ID de publicidade</strong>, o endereço IP (do qual se pode inferir uma localização aproximada), informações do aparelho e do sistema, interações com os anúncios e dados de diagnóstico e desempenho. Esses dados são enviados ao Google e tratados conforme a <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Política de Privacidade do Google</a>. O PDFast não recebe esses dados.</p>
-            <p><strong>Seu consentimento.</strong> Em regiões em que a lei exige, como o Espaço Econômico Europeu e o Reino Unido, o app pede seu consentimento antes de exibir anúncios, por meio da Plataforma de Mensagens de Usuário do Google. Você pode revisar sua escolha a qualquer momento em Configurações dentro do app.</p>
-            <p><strong>Escolhas no Android.</strong> Para limitar anúncios personalizados ou redefinir o ID de publicidade: <em>Configurações do Android → Google → Anúncios</em>.</p>
-            <p><strong>Premium.</strong> A compra do Premium é feita e processada pelo Google Play. O PDFast não recebe dados do seu cartão ou pagamento; recebe apenas a confirmação de que a compra existe, para liberar os recursos.</p>
-          </div>
-        </div>
+    <h2>Permissões que o app usa</h2>
+    <ul>
+      <li><strong>Internet e estado da rede:</strong> carregar anúncios e falar com o Google Play.</li>
+      <li><strong>ID de publicidade (AD_ID):</strong> usado pelo SDK de anúncios, conforme descrito acima.</li>
+      <li><strong>Faturamento do Google Play:</strong> a compra do Premium.</li>
+      <li><strong>Biometria / impressão digital:</strong> o bloqueio opcional do app.</li>
+      <li><strong>Manter o aparelho ativo e serviço em primeiro plano:</strong> continuar a leitura em voz alta com a tela apagada e manter a tela ligada quando você pedir.</li>
+      <li><strong>Arquivos:</strong> o app só abre o documento que você escolher. Ele não varre nem indexa seus outros arquivos.</li>
+    </ul>
 
-        <div class="policy-card">
-          <div class="policy-card-number">05</div>
-          <div class="policy-card-content">
-            <h2>Permissões utilizadas</h2>
-            <ul>
-              <li><strong>Acesso a documentos (Storage/SAF)</strong> — usado exclusivamente para abrir o arquivo PDF selecionado pelo usuário. O app não varre nem indexa outros arquivos.</li>
-              <li><strong>INTERNET e estado da rede</strong> — usados para carregar os anúncios do AdMob e para comunicação com o Google Play (compras).</li>
-              <li><strong>Faturamento do Google Play (BILLING)</strong> — usada para a compra do Premium.</li>
-              <li><strong>WAKE_LOCK</strong> — usada pela opção "Manter tela ligada" durante a leitura, quando ativada pelo usuário.</li>
-            </ul>
-          </div>
-        </div>
+    <h2>Crianças</h2>
+    <p>O PDFast não é direcionado a menores de 13 anos e não coleta dados de crianças de propósito.</p>
 
-        <div class="policy-card">
-          <div class="policy-card-number">06</div>
-          <div class="policy-card-content">
-            <h2>Segurança</h2>
-            <p>Todo o processamento de PDF ocorre localmente no dispositivo, incluindo a análise do documento e o reconhecimento de texto (OCR). Os arquivos nunca saem do dispositivo através do PDFast.</p>
-            <p>A leitura em voz alta usa o mecanismo de voz instalado no seu aparelho. O PDFast não envia o texto a servidores próprios; se o mecanismo escolhido no seu Android processar a voz online, isso segue a política do fornecedor dele.</p>
-          </div>
-        </div>
+    <h2>Mudanças nesta política</h2>
+    <p>Se algo mudar, atualizo esta página e a data no topo.</p>
 
-        <div class="policy-card">
-          <div class="policy-card-number">07</div>
-          <div class="policy-card-content">
-            <h2>Menores de idade</h2>
-            <p>O PDFast não é direcionado a crianças menores de 13 anos e não coleta intencionalmente informações de menores.</p>
-          </div>
-        </div>
+    <h2>Contato</h2>
+    <p>Escreva para <a href="mailto:appskato@gmail.com">appskato@gmail.com</a>.</p>
 
-        <div class="policy-card">
-          <div class="policy-card-number">08</div>
-          <div class="policy-card-content">
-            <h2>Alterações nesta política</h2>
-            <p>Eventuais atualizações serão publicadas nesta página com a data de revisão atualizada.</p>
-          </div>
-        </div>
-
-        <div class="policy-card">
-          <div class="policy-card-number">09</div>
-          <div class="policy-card-content">
-            <h2>Contato</h2>
-            <p>Dúvidas sobre esta política:</p>
-            <p><a href="mailto:appskato@gmail.com">appskato@gmail.com</a></p>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
+  </main>
 
   <footer>
-    <div class="footer-inner">
-      <div>
-        <div class="footer-brand">PDFast</div>
-        <p class="footer-copy">© 2025 KatoStudio. Feito com Kotlin.</p>
-      </div>
-      <div class="footer-links">
-        <a href="index.html">PDFast</a>
-        <a href="mailto:appskato@gmail.com">Contato</a>
-      </div>
+    <div class="wrap">
+      <a href="./">Início</a> ·
+      <a href="mailto:appskato@gmail.com">Contato</a>
+      <p>© 2026 KatoStudio</p>
     </div>
   </footer>
 
